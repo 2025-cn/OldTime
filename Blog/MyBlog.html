@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来视界 | 个人主页</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --primary-color: #00f3ff;
+            --secondary-color: #bc13fe;
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --font-tech: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- 动态背景 --- */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* --- 导航栏 --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            z-index: 100;
+            animation: slideDown 1s ease-out;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: var(--font-tech);
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 8px var(--primary-color);
+        }
+
+        /* --- 通用板块 --- */
+        section {
+            padding: 100px 10%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-align: center;
+            font-family: var(--font-tech);
+            color: #fff;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            align-self: center;
+        }
+
+        /* 标题下划线动画 */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            animation: scanline 2s linear infinite;
+        }
+
+        /* 首页容器 */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 10px #00ffff;
+            margin-bottom: 20px;
+        }
+
+        #home>.hero-content {
+            margin-top: 80px;
+        }
+
+        /* 科技风按钮 */
+        .cyber-btn {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+            letter-spacing: 2px;
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .cyber-btn:hover {
+            background: var(--primary-color);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary-color), 0 0 50px var(--primary-color);
+        }
+
+        /* 按钮扫光效果 */
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        /* 关于我 */
+        .about-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 40px;
+            border: 1px solid #222;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-container:hover {
+            transform: translateY(-5px);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-family: var(--font-tech);
+        }
+
+        /* 技能展示 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: var(--font-tech);
+            color: var(--primary-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 0;
+            animation: fillProgress 1.5s ease-out forwards;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            position: relative;
+            height: 300px;
+            background: #222;
+            overflow: hidden;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+
+        /* 项目图片 */
+        .project-img {
+            width: 100%;
+            height: 100%;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 3rem;
+            transition: 0.5s;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+            filter: blur(2px);
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 2px solid var(--primary-color);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .project-card:hover .project-info {
+            bottom: 0;
+        }
+
+        .project-info h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 联系 */
+        .contact-box {
+            text-align: center;
+            border: 1px solid var(--primary-color);
+            padding: 60px;
+            background: rgba(0, 243, 255, 0.05);
+            position: relative;
+        }
+
+        /* 四角装饰 */
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-color);
+            transition: 0.3s;
+        }
+
+        .top-left {
+            top: -2px;
+            left: -2px;
+            border-bottom: none;
+            border-right: none;
+        }
+
+        .top-right {
+            top: -2px;
+            right: -2px;
+            border-bottom: none;
+            border-left: none;
+        }
+
+        .bottom-left {
+            bottom: -2px;
+            left: -2px;
+            border-top: none;
+            border-right: none;
+        }
+
+        .bottom-right {
+            bottom: -2px;
+            right: -2px;
+            border-top: none;
+            border-left: none;
+        }
+
+        .contact-box:hover .corner {
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        /* 动画 */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes fillProgress {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: var(--target-width);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+                gap: 10px;
+            }
+
+            .logo {
+                margin-bottom: 10px;
+            }
+
+            nav ul {
+                justify-content: center;
+                width: 100%;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            #contact div[style*="display: flex"] {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            #home {
+                min-height: 100vh;
+                padding-top: 120px;
+                padding-bottom: 40px;
+                justify-content: flex-start;
+                padding-top: 150px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+
+            /* 1. 外层容器：负责排列 */
+            .projects-grid {
+                display: flex;
+                flex-wrap: wrap;
+                /* 允许换行 */
+                justify-content: center;
+                /* 整体居中 */
+                gap: 50px;
+                /* 项目之间的间距（上下左右都是50px） */
+                padding: 20px;
+            }
+
+            /* 2. 单个项目容器：负责限制宽度和内部排列 */
+            .project-item-wrapper {
+                display: flex;
+                flex-direction: column;
+                /* 垂直排列：图在上，钮在下 */
+                align-items: center;
+                /* 内容水平居中 */
+
+                /* --- 宽屏适配关键代码 --- */
+                flex: 1 1 320px;
+                /* 基础宽度320px，空间足够时自动变宽 */
+                max-width: 350px;
+                /* 限制最大宽度，防止在大屏上卡片太宽 */
+                /* ---------------------- */
+            }
+
+            /* 3. 卡片本身 */
+            .project-card {
+                width: 100%;
+                /* 卡片宽度填满父容器 */
+                background: #fff;
+                /* 示例背景 */
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            /* 4. 按钮：负责适配宽度 */
+            .item-btn {
+                margin-top: 25px;
+                /* 按钮与图片的上下间距 */
+
+                /* --- 按钮宽度控制 --- */
+                width: 90%;
+                /* 按钮宽度是父容器的90% */
+                max-width: 320px;
+                /* 按钮最大宽度不超过320px，防止太宽 */
+                /* -------------------- */
+
+                text-align: center;
+                /* 你的原有按钮样式... */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 动态背景 -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="logo">欢迎来到我的个人中心</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#about">关于</a>
+            <a href="#skills">技能</a>
+            <a href="#projects">项目</a>
+            <a href="#photos">相册</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <header id="home">
+        <h1 class="hero-title">你好，陌生人，欢迎来到我的简介中心</h1>
+        <p class="hero-subtitle">> 正在构建未来的数字体验...</p>
+        <a href="#projects" class="cyber-btn">进入系统</a>
+    </header>
+
+    <!-- 关于我 -->
+    <section id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>>> 简介</h3>
+                <p>
+                    一个无聊到极致的哔哩哔哩UP猪，欢迎骚扰。喜欢研究一些前端，后端的代码实况。热爱列车（算半个车迷吧。或许？）
+                    个人喜欢的普通动车组是CRH1A大地铁，高速动车组是CR400BF金凤凰。不太喜欢找事，如果你想找事，我其实
+                    并不介意给你发个红包。
+                </p>
+                <br>
+                <p style="color: var(--primary-color); font-family: var(--font-tech);">
+                    状态：通常在线<br>
+                    位置：地球, 中国大陆<br>
+                    爱列车：啥样都喜欢<br>
+                    最爱普速动车组：CRH1A<br>
+                    最爱高速动车组：CR400BF
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills">
+        <h2 class="section-title">核心能力占比</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>前端开发 (HTML/CSS/JS)</span>
+                    <span>50%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="--target-width: 90%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>后端搭建 (Node.js/Python)</span>
+                    <span>50%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="--target-width: 75%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>UI 设计</span>
+                    <span>50%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="--target-width: 80%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>游戏设计</span>
+                    <span>20%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="--target-width: 80%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">实战演示与案例</h2>
+        <div class="projects-grid">
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/hosptial1.PNG" alt="医院系统" class="project-img">
+                    <div class="project-info">
+                        <h3>医院管理系统</h3>
+                        <p>采用Html搭建，LocalStorage存储。</p>
+                    </div>
+                </div>
+                <a href="https://pan.baidu.com/s/1vjWRnnsXNObZAvTK7hdGPQ?pwd=1233" download class="cyber-btn item-btn">
+                    下载医院源码
+                </a>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/Post1.PNG" alt="餐厅点餐系统" class="project-img">
+                    <div class="project-info">
+                        <h3>餐厅点餐系统（简单版）</h3>
+                        <p>采用Html搭建，不涉及后端交互，用于学习研究。多页面数据互通采用浏览器LocalStorage本地存储与监听实时刷新。</p>
+                    </div>
+                </div>
+                <a href="https://pan.baidu.com/s/1LxuKI6jPGLzKcBO9aVl7Yw?pwd=1233" download class="cyber-btn item-btn">
+                    下载点餐源码
+                </a>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/EveryDayHealth.PNG" alt="健康系统" class="project-img">
+                    <div class="project-info">
+                        <h3>内分泌健康系统</h3>
+                        <p>本套系统采用前端与后端进行数据交互，前端为Html，后端服务为Node.js。交互类型为HTTP
+                            的请求-响应模式。将包装好的JS数据发送至数据库内存储，并记录上传时间戳确定时间。同时支持图像上传。均可导出。</p>
+                    </div>
+                </div>
+                <a href="https://pan.baidu.com/s/1vO83TA4Np3qDDwziSr_xJA?pwd=1233" download class="cyber-btn item-btn">
+                    下载内分泌健康源码
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="photos">
+        <h2 class="section-title">个人爱好收集相册</h2>
+        <div class="projects-grid">
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CRH1A_A.PNG" alt="CRH1A-A" class="project-img">
+                    <div class="project-info">
+                        <h3>CRH1A-A</h3>
+                        <p>他的造型像CRH1，所以外号为萌地铁。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CRH1.PNG" alt="CRH1" class="project-img">
+                    <div class="project-info">
+                        <h3>CRH1</h3>
+                        <p>加速度快，但是由于无法自动调节气压，所以在高速跨越隧道时会引发耳鸣。并且外观像城市地铁，因此得名大地铁。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR200J.PNG" alt="CR200J" class="project-img">
+                    <div class="project-info">
+                        <h3>CR200J</h3>
+                        <p>图中展示的为CR200J3型AD钙奶涂装的一款，他的特点是比CRH和谐号家族更舒适，因此采用动力集中模式，相较于其他复兴号的动力分散模式，他无法跑G字头，只能跑D，因为动集原因，他实际时速只有160km/h。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR300AF.PNG" alt="CR300AF" class="project-img">
+                    <div class="project-info">
+                        <h3>CR300AF</h3>
+                        <p>由中车青岛四方制造，时速250km/h的动力分散型动车组。并且因有独特的海空蓝涂装和红飘带，被亲切叫为蓝妹妹，她其实还有一位“CP”，就是CR300BF蓝暖男。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR300BF.PNG" alt="CR300BF" class="project-img">
+                    <div class="project-info">
+                        <h3>CR300BF</h3>
+                        <p>由中国中车长春轨道客车、中车唐山机车联合制造，时速为250km/h的动力分散型动车组。因采用海空蓝涂装并配有金飘带，被亲切地称为蓝暖男。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR400AF.PNG" alt="CR400AF" class="project-img">
+                    <div class="project-info">
+                        <h3>CR400AF</h3>
+                        <p>由中车青岛四方机车制造，时速为350km/h的动力分散型动车组。流线型车身和银白身红飘带涂装，被称作红神龙。运行于京沪、京广、成渝、沪深等主要干线上。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR400BF.PNG" alt="CR400BF" class="project-img">
+                    <div class="project-info">
+                        <h3>CR400BF</h3>
+                        <p>由中车长春轨道客车、中车唐山机车联合制造，时速为350km/h的动力分散型动车组。车身以白色为主，腰线为金色，被大家亲切地称为金凤凰。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR450AF.PNG" alt="CR450AF" class="project-img">
+                    <div class="project-info">
+                        <h3>CR450AF</h3>
+                        <p>由中车青岛四方机车制造，时速为400km/h的动力分散型动车组。其箭矢般的流线造型和极具速度感的铂光银涂装，被誉为锐龙追梦。他是复兴号家族的最新成员，自2025年起，已在沪渝蓉沿江高铁武汉至宜昌段等线路开展形式试验，并成功跑出了450公里/小时的试验速度。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-item-wrapper">
+                <div class="project-card">
+                    <img src="/MyBlog/images/CR.PNG" alt="CR" class="project-img">
+                    <div class="project-info">
+                        <h3>CR复兴号家族</h3>
+                        <p>CR复兴号家族相比CRH和谐号家族更统一，在CRH无法做到异型重联的情况下，CR家族做到了，他们可以（除CR200系列）以300AF、BF;400AF、BF;450AF进行重联，只不过可能会有稍微的限制，但是已经能够做到异型重联了，至少比CRH和谐号家族强，不是吗？
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact">
+        <h2 class="section-title">新朋友 扫码加好友畅聊</h2>
+
+        <div class="contact-box">
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+
+            <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: #00ffff;">扫码找我聊天</h3>
+
+            <p style="margin-bottom: 30px; color: var(--text-muted);">
+                扫描二维码，发送好友申请（备注：聊天休闲 QQ可发起临时聊天）
+            </p>
+
+            <!-- 二维码展示区域 -->
+            <div
+                style="display: flex; justify-content: center; gap: 40px; align-items: flex-start; margin-bottom: 30px;">
+
+                <!-- 微信部分 -->
+                <div style="text-align: center;">
+                    <div
+                        style="width: 150px; height: 150px; background: #fff; padding: 5px; border: 1px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);">
+                        <img src="/MyBlog/images/WeChat.PNG" alt="微信二维码"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <p style="margin-top: 10px; color: #00ffff; font-weight: bold; text-shadow: 0 0 5px #00ffff;">微信
+                        WeChat</p>
+                </div>
+
+                <!-- QQ部分 -->
+                <div style="text-align: center;">
+                    <div
+                        style="width: 150px; height: 150px; background: #fff; padding: 5px; border: 1px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);">
+                        <img src="/MyBlog/images/TenterQQ.PNG" alt="QQ二维码"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <p style="margin-top: 10px; color: #00ffff; font-weight: bold; text-shadow: 0 0 5px #00ffff;">QQ:
+                        12345678</p>
+                </div>
+
+            </div>
+            <a href="tencent://message/?uin=1050487794&Site=&Menu=yes" class="cyber-btn"
+                style="justify-content: center;">点我拉起临时QQ聊天</a>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; color: #444; font-size: 0.8rem; font-family: var(--font-tech);">
+        个人制作，参考请通知 &copy; 2026
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        const mouse = {
+            x: null,
+            y: null,
+            radius: 150
+        }
+
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#00f3ff';
+                ctx.fill();
+            }
+
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < mouse.radius + this.size) {
+                    if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                        this.x += 3;
+                    }
+                    if (mouse.x > this.x && this.x > this.size * 10) {
+                        this.x -= 3;
+                    }
+                    if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                        this.y += 3;
+                    }
+                    if (mouse.y > this.y && this.y > this.size * 10) {
+                        this.y -= 3;
+                    }
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 2) - 1;
+                let directionY = (Math.random() * 2) - 1;
+                let color = '#00f3ff';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                        + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+
+                    if (distance < (canvas.width / 20) * (canvas.width / 20)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = 'rgba(0, 243, 255,' + opacityValue + ')'; // 连线颜色
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+
+</html>
