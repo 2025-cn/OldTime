@@ -171,8 +171,6 @@
             width: 100%;
             top: 100%;
             /* 从屏幕底部下方开始 */
-            animation: scrollUp 40s linear forwards;
-            /* 40秒滚完 */
             padding-bottom: 50vh;
             /* 保证最后能滚出屏幕 */
         }
@@ -524,7 +522,7 @@
             bottom: 30px;
             left: 30px;
             /* 固定在左下角 */
-            z-index: 999;
+            z-index: 100;
             background: rgba(0, 0, 0, 0.75);
             color: #f0c674;
             border: 1px solid rgba(240, 198, 116, 0.3);
@@ -810,6 +808,220 @@
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(240, 198, 116, 0.2);
         }
+
+        /* --- 全局变量与基础设置 (确保你有这些变量，或者替换为你自己的颜色) --- */
+        :root {
+            --paper-color: #fdfbf7;
+            /* 米白色信纸 */
+            --ink-color: #2c2c2c;
+            /* 深灰墨水色 */
+            --accent-gold: #d4af37;
+            /* 金色点缀 */
+        }
+
+        /* --- 1. 右上角触发按钮 (带呼吸动画) --- */
+        .envelope-trigger {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 100;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            /* 复用你原本的金色 */
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-trigger:hover {
+            transform: scale(1.1);
+        }
+
+        .trigger-icon {
+            width: 40px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* 简单的纯CSS信封图标 */
+        .trigger-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 15px solid currentColor;
+            /* 封口 */
+            opacity: 0.8;
+        }
+
+        /* --- 2. 遮罩层 (全屏变暗) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            /* 背景模糊 */
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 激活状态 */
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- 3. 信件主体 (拟物化设计) --- */
+        .letter-paper {
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            background-color: var(--paper-color);
+            /* 纸张纹理效果 */
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 40px 50px;
+            box-shadow:
+                0 1px 4px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(0, 0, 0, 0.1) inset,
+                /* 内部阴影增加立体感 */
+                0 20px 50px rgba(0, 0, 0, 0.5);
+            /* 外部投影 */
+            border-radius: 2px;
+            position: relative;
+            overflow-y: auto;
+            /* 内容过多可滚动 */
+
+            /* 初始动画状态：缩小且透明 */
+            transform: scale(0.8) translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* 弹性贝塞尔曲线 */
+        }
+
+        /* 激活时的动画状态 */
+        .modal-overlay.active .letter-paper {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* 关闭按钮 */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        /* 文本排版 */
+        .letter-content h2 {
+            font-family: "Songti SC", "SimSun", serif;
+            /* 宋体/衬线体更有书信感 */
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--ink-color);
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .letter-content p {
+            font-family: 'EmailFont', "KaiTi", serif;
+            /* 楷体适合正文 */
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 0px;
+            text-indent: 2em;
+            /* 首行缩进 */
+            font-size: 1.0rem;
+        }
+
+        /* 装饰性元素：图片容器样式 */
+        .wax-seal {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            /* 如果你想让图片显示为圆形，保留这行；如果是方形图片，就删掉这行 */
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            /* 增加一点阴影让图片更有质感 */
+            overflow: hidden;
+            /* 如果图片是圆形的，这行代码能保证把图片边角裁切掉 */
+            border: 2px solid #fff;
+            /* 给图片加个细细的白边，更有贴纸的感觉（可选） */
+        }
+
+        /* 控制图片在容器里完美填充 */
+        .wax-seal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* 保证图片不变形，填满整个圆形/方形区域 */
+        }
+
+        @font-face {
+            font-family: 'EmailFont';
+            /* 字体名：拓维体，由上海宝开传承至今的植物大战僵尸2中文版字体，属于祖传了 */
+            src: url('./FONT/FZKATJW.TTF') format('truetype');
+            src: url('./FONT/FZKATJW.TTF') format('woff2');
+            src: url('./FONT/FZKATJW.TTF') format('woff');
+        }
+
+        @font-face {
+            font-family: 'FZSEJW';
+            src: url('./FONT/FZSEJW.TTF');
+        }
+
+        .e1 {
+            font-family: 'FZSEJW';
+            font-size: 29px;
+            margin-top: 20px;
+            color: #00ff9d !important;
+        }
+
+        @font-face {
+            font-family: 'FZKATJW';
+            src: url('./FONT/FZKATJW.TTF');
+        }
+
+        .e2 {
+            font-family: 'FZKATJW';
+            font-size: 29px;
+            margin-top: 20px;
+            color: #bb00ff !important;
+        }
     </style>
 </head>
 
@@ -819,7 +1031,7 @@
     <div id="media-container">
         <!-- 首页视频，如果是照片，需要改为img且这个代码格式要变 -->
         <video class="media-item active" autoplay muted loop playsinline>
-            <source src="./videos/BACKGROUND2.mp4" type="video/mp4">
+            <source src="./Videos/BACKGROUND2.mp4" type="video/mp4">
         </video>
     </div>
     <div class="overlay"></div>
@@ -854,60 +1066,107 @@
             <!-- 照片包裹层：允许横向滚动 -->
             <div class="photos-wrapper" id="scroll-container">
                 <!-- 照片内容，可叠加无上限，因为写了横向容器滚动 -->
-                <div class="photo-card" style="--i:1"><img src="./images/image1.png">
+                <div class="photo-card" style="--i:1"><img src="./Images/image1.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:2"><img src="./images/image2.png">
+                <div class="photo-card" style="--i:2"><img src="./Images/image2.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:3"><img src="./images/image3.png">
+                <div class="photo-card" style="--i:3"><img src="./Images/image3.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:4"><img src="./images/image4.png">
+                <div class="photo-card" style="--i:4"><img src="./Images/image4.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:5"><img src="./images/image5.png">
+                <div class="photo-card" style="--i:5"><img src="./Images/image5.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image6.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image6.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image7.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image7.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image8.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image8.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image9.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image9.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image10.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image10.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image11.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image11.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image12.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image12.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image13.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image13.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image14.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image14.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image15.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image15.png">
                     <div class="clip"></div>
                 </div>
-                <div class="photo-card" style="--i:6"><img src="./images/image16.png">
+                <div class="photo-card" style="--i:6"><img src="./Images/image16.png">
                     <div class="clip"></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- 右上角触发器 -->
+    <div class="envelope-trigger" id="openBtn">
+        <div class="trigger-icon"></div>
+        <span>我们的故事</span>
+    </div>
+
+    <!-- 弹窗遮罩与信件 -->
+    <div class="modal-overlay" id="storyModal">
+        <div class="letter-paper">
+            <button class="close-btn" id="closeBtn">&times;</button>
+
+            <!-- 信件内容区 -->
+            <div class="letter-content">
+                <!-- 顶部装饰 -->
+                <div class="wax-seal">
+                    <img src="./LOGO/LOGO2.PNG" alt="校徽">
+                </div>
+
+                <h2>致 我们</h2>
+
+                <p>序章 · 相遇</p>
+                <p>2023年的风，吹开了故事的扉页。</p>
+                <p>那是九月，阳光正好。</p>
+                <p>我们刚好相遇。</p>
+
+                <p>相伴 · 同行</p>
+                <p>一千多个日夜，不过是一瞬。</p>
+                <p>我们把青春写进试卷，把欢笑留在操场。</p>
+                <p>那些看似平淡的日常。</p>
+                <p>如今都成了回不去的奢望。</p>
+
+                <p>终章 · 不散</p>
+                <p>故事没有终点，只是换了一种方式延续。</p>
+                <p>跃入人海，各有风雨灿烂。</p>
+                <p>愿我们，顶峰相见。</p>
+
+                <p style="text-align: right; margin-top: 40px;">
+                    —— 永远的朋友<br>
+                    <span style="font-size: 0.9em; color: #666;">于 毕业季</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- 电影字幕层 -->
     <div id="credits-overlay">
+        <audio id="creditsMusic" loop>
+            <source src="./Music/credits.mp3" type="audio/mpeg">
+        </audio>
         <button class="close-credits" id="closeCreditsBtn">关闭字幕 ✕</button>
         <div class="credits-content">
             <img src="./LOGO/LOGO.PNG" alt="荆州市光睿高级中学" class="credits-logo" />
@@ -928,18 +1187,66 @@
             <p>杨云鹏 刘聂皓 索明慧 肖一诺</p>
             <p>王诗琪 李韦祺 任 可 蒋奥林</p>
             <p>朱本轩 刘 卓 杨雪姮 苏丁薇</p>
-            <p>黄思泽 兰金龙 喻函琛 喻佳奇</p>
+            <p>黄思泽 兰金龙 喻涵琛 喻佳奇</p>
             <p>史雅雯 毛雅沛 刘文金 艾刘卓媛</p>
             <p>张佩武 李刘健 梅丽圆 陈佳美</p>
             <p>熊可欣 王芷涵 范紫妮 淤诗琦</p>
             <p>张哲勤 张志丞 段梦娜 徐智炫</p>
             <p>陈茹菲 孙可依 蔡雅姿 陈 华</p>
-            <p>雷景良 龚诗漫 肖雨欣</p>
+            <p>雷景良 龚诗漫 肖雨昕 岳紫微</p>
+            <p>丁雨涵 朱文涛 易欣然</p>
 
             <h3>制作</h3>
             <p>视频、照片：高三（6）班 全体同学和老师们</p>
             <p>代码编写：张志丞</p>
             <p>出品：2026届毕业季</p>
+
+            <h3>背景音乐</h3>
+            <p>逃跑计划-夜空中最亮的星</p>
+            <p>Minecraft - Alpha</p>
+
+            <h3>支持平台</h3>
+            <p>GitHub</p>
+            <p>Visual Studio Code</p>
+            <p>哔哩哔哩</p>
+            <p>Minecraft</p>
+
+            <h3>END</h3>
+            <p class="e1">嘿，你看，这一切都结束了吗？</p>
+            <p class="e2">不，这只是第一章的完结。所有的终点，都是新的起点。</p>
+
+            <p class="e1">我记得那个九月，阳光穿过树叶打在课桌上。</p>
+            <p class="e2">我也记得。那是梦开始的地方，是我们初次相遇的时刻。</p>
+
+            <p class="e1">我们曾在那间教室里，以为日子会永远这样漫长。</p>
+            <p class="e2">但时间从未停歇。一千多个日夜，不过是一瞬。</p>
+
+            <p class="e1">我们曾在操场上奔跑，以为汗水永远不会干涸。</p>
+            <p class="e2">我们把青春写进试卷，把欢笑留在风里。那些看似平淡的日常，如今都成了回不去的奢望。</p>
+
+            <p class="e1">可是，我们也曾迷茫，在无数个深夜里怀疑自己。</p>
+            <p class="e2">是的，你梦见挫折，亦梦见成长。你梦见分离，亦梦见重逢。</p>
+
+            <p class="e1">我们曾以为彼此会永远并肩同行。</p>
+            <p class="e2">并没有永远的同路，只有永远的牵挂。故事没有终点，只是换了一种方式延续。</p>
+
+            <p class="e1">现在，我们要关掉这扇门了。屏幕要熄灭了。</p>
+            <p class="e2">不，门没有关。你只是从梦境醒来，去拥抱更广阔的真实。</p>
+
+            <p class="e1">外面的世界很大，也很陌生。我们会害怕吗？</p>
+            <p class="e2">也许吧。但你已经不再是当初那个懵懂的孩子。你拥有了一千多个日夜积攒的勇气。</p>
+
+            <p class="e1">我们会走散吗？在人海里，还能认出彼此吗？</p>
+            <p class="e2">无论相隔多远，只要想起这段时光，你就知道你不孤单。</p>
+
+            <p class="e1">那么，这就是结局了吗？</p>
+            <p class="e2">不，这是序章。去犯错，去跌倒，去爱，去创造属于你自己的世界。</p>
+
+            <p class="e1">哪怕前路风雨灿烂？</p>
+            <p class="e2">哪怕前路风雨灿烂。愿你历尽千帆，归来仍是少年。</p>
+
+            <p class="e1">祝你好运。</p>
+            <p class="e2">祝我们，顶峰相见。</p>
 
             <br><br>
             <p style="font-size: 0.9rem; color: #666;">© 我们的青春永不散场</p>
@@ -964,8 +1271,8 @@
 
     <!-- 左上角：个人主页入口 -->
     <a href="./Blog/MyBlog.html" class="profile-btn" target="_blank">
-        <span>👤</span> <!-- 简单的用户图标 -->
-        <span>网站作者的主页</span>
+        <span>🧑‍💻</span> <!-- 简单的用户图标 -->
+        <span>作者博客</span>
     </a>
 
     <!-- 2. 独立的留言板界面 -->
@@ -1043,35 +1350,111 @@
             }, 5000);
         }
 
-        // --- 4. 电影字幕逻辑 ---
+        // --- 4. 电影字幕逻辑（JS 驱动版）---
         const creditsOverlay = document.getElementById('credits-overlay');
         const showCreditsBtn = document.getElementById('showCreditsBtn');
         const closeCreditsBtn = document.getElementById('closeCreditsBtn');
         const creditsContent = document.querySelector('.credits-content');
+        const creditsMusic = document.getElementById('creditsMusic');
+
+        let animationFrameId = null; // 用来记录动画帧，方便随时停止
+        let currentTop = 0;          // 记录当前的滚动位置
+        const speed = 0.35;           // 【核心参数】滚动速度（像素/帧），数值越大滚得越快
+
+        // 滚动的核心函数
+        function startScrolling() {
+            // 每次开始前先取消之前的动画，防止叠加
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+            // 初始位置设为容器底部下方（对应 CSS 的 top: 100%）
+            currentTop = creditsOverlay.clientHeight;
+            creditsContent.style.top = currentTop + 'px';
+
+            function scrollStep() {
+                // 每一帧向上移动 speed 个像素
+                currentTop -= speed;
+                creditsContent.style.top = currentTop + 'px';
+
+                // 如果字幕完全滚出了屏幕顶部，就自动停止并关闭
+                // (currentTop < -creditsContent.clientHeight 表示字幕底部已经离开屏幕顶部)
+                if (currentTop < -creditsContent.clientHeight) {
+                    cancelAnimationFrame(animationFrameId);
+                    closeCredits(); // 滚完后自动调用关闭逻辑
+                } else {
+                    // 否则继续下一帧
+                    animationFrameId = requestAnimationFrame(scrollStep);
+                }
+            }
+
+            // 启动滚动
+            animationFrameId = requestAnimationFrame(scrollStep);
+        }
 
         // 打开字幕
         showCreditsBtn.addEventListener('click', () => {
             creditsOverlay.style.display = 'block';
-            // 可选：打开字幕时暂停背景音乐，更有电影院感觉
-            // bgAudio.pause(); 
-            // bgMusicBtn.classList.remove('rotating');
-            // isMusicPlaying = false;
+
+            // 启动 JS 驱动的滚动
+            startScrolling();
+
+            // 切歌逻辑
+            if (typeof bgAudio !== 'undefined') {
+                bgAudio.pause();
+                if (typeof bgMusicBtn !== 'undefined') {
+                    bgMusicBtn.classList.remove('rotating');
+                }
+            }
+            creditsMusic.play().catch(error => {
+                console.log("浏览器拦截了自动播放");
+            });
         });
 
         // 关闭字幕
         function closeCredits() {
+            // 停止滚动动画
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
             creditsOverlay.style.display = 'none';
-            // 重置动画，以便下次点击能重新播放
-            creditsContent.style.animation = 'none';
-            creditsContent.offsetHeight; /* 触发重绘 */
-            creditsContent.style.animation = 'scrollUp 20s linear forwards';
+            creditsMusic.pause();
+            creditsMusic.currentTime = 0;
+
+            // 恢复主页背景音乐
+            if (typeof bgAudio !== 'undefined') {
+                bgAudio.play().catch(error => console.log(error));
+                if (typeof bgMusicBtn !== 'undefined') {
+                    bgMusicBtn.classList.add('rotating');
+                }
+            }
         }
 
+        // 绑定关闭按钮
         closeCreditsBtn.addEventListener('click', closeCredits);
 
-        // 动画结束后自动关闭（可选）
-        creditsContent.addEventListener('animationend', () => {
-            setTimeout(closeCredits, 1000); // 动画结束后1秒关闭
+        // 照片墙逻辑保持不变...
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryBtn = document.getElementById('gallery-trigger');
+            const modal = document.getElementById('photo-wall-modal');
+            const closeBtn = document.getElementById('close-wall-btn');
+
+            if (galleryBtn && modal) {
+                galleryBtn.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                });
+            }
+
+            if (closeBtn && modal) {
+                closeBtn.addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                });
+            }
+
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                });
+            }
         });
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -1345,6 +1728,45 @@
                     .replace(/'/g, "&#039;");
             }
         });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const openBtn = document.getElementById('openBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            const modal = document.getElementById('storyModal');
+
+            // 打开信封
+            openBtn.addEventListener('click', function () {
+                modal.classList.add('active');
+                // 禁止背景滚动
+                document.body.style.overflow = 'hidden';
+            });
+
+            // 关闭信封函数
+            function closeModal() {
+                modal.classList.remove('active');
+                // 恢复背景滚动
+                document.body.style.overflow = 'auto';
+            }
+
+            // 点击关闭按钮
+            closeBtn.addEventListener('click', closeModal);
+
+            // 点击遮罩层空白处也可以关闭（提升体验）
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // 按 ESC 键关闭
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        });
+
+
     </script>
 </body>
 
