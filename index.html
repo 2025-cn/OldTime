@@ -1008,7 +1008,7 @@
             font-family: 'FZSEJW';
             font-size: 29px;
             margin-top: 20px;
-            color: #00ff9d !important;
+            color: #94fad3 !important;
         }
 
         @font-face {
@@ -1020,10 +1020,341 @@
             font-family: 'FZKATJW';
             font-size: 29px;
             margin-top: 20px;
-            color: #bb00ff !important;
+            color: #e4a5fb !important;
+        }
+
+        /* 1. 引入并定义你的自定义字体 */
+        @font-face {
+            font-family: 'YSYRXK';
+            /* 给字体起个名字 */
+            src: url('./FONT/YSYRXK.TTF') format('truetype');
+            /* 字体文件的路径 */
+        }
+
+        /* 2. 把这个字体应用到你的打字机特效元素上 */
+        #typewriter {
+            font-family: 'YSYRXK', sans-serif;
+            /* 使用刚才定义的字体名 */
+            font-size: 35px;
+            color: #ffe572df;
+
+            /* 你的 JS 淡入逻辑所需的样式 */
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        #typewriter.visible {
+            opacity: 1;
+        }
+
+        #typewriter::after {
+            content: '|';
+            /* 光标符号 */
+            animation: blink 0.8s infinite;
+            /* 加上闪烁动画 */
+            font-weight: bold;
+            color: #333;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @font-face {
+            font-family: 'HLBS';
+            src: url('./FONT/HLBS.TTF');
+        }
+
+        .e3 {
+            font-family: 'HLBS';
+            font-size: 20;
+            margin-top: 20px;
+            color: #e0f4a5 !important;
+            text-shadow: 0 0 5px rgba(225, 225, 225, 0.5);
+            /* 白色柔光*/
+        }
+
+        .share-trigger-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            /* 核心修改：提高层级，防止被背景图遮挡 */
+            z-index: 9999 !important;
+        }
+
+        /* 当它显示时 */
+        .share-modal-overlay.active {
+            display: flex;
+        }
+
+        /* --- 彩蛋特效样式 --- */
+        .gold-fall,
+        .emoji-fall {
+            position: absolute;
+            top: -10%;
+            color: #FFD700;
+            /* 金色 */
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear forwards;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.7);
+        }
+
+        .emoji-fall {
+            color: #FFA500;
+            font-size: 24px;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* 屏幕震动动画 */
+        .vibrate {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-2px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(2px);
+            }
+        }
+
+        /* --- oldtime 彩蛋弹窗样式 --- */
+        .ny-modal {
+            display: none;
+            /* 默认隐藏 */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .ny-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: scale(0.9);
+            animation: popIn 0.4s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .ny-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            padding: 0 10px;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .ny-close:hover {
+            color: #fff;
+        }
+
+        .ny-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .ny-subtitle {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .ny-time,
+        .ny-location {
+            font-size: 1rem;
+            line-height: 2;
+            color: #ccc;
+            border-bottom: 1px dashed #444;
+            padding: 5px 0;
+        }
+
+        .ny-location {
+            border: none;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #94fad3;
+        }
+
+        /* 1. 确保父容器 ny-time 是块级元素，宽度占满 */
+        .ny-time {
+            width: 100%;
+            margin: 15px 0;
+            text-align: left;
+            /* 如果你想居中，改为 center */
+            color: #ccc;
+            line-height: 1.8;
+            /* 行高，让文字不那么挤 */
+        }
+
+        /* 2. 将 span 改为块级元素 (block) 或 行内块 (inline-block) 并限制宽度 */
+        /* 定义微光扫过动画 */
+        @keyframes textShine {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        /* 定义基础的淡入动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .ny-time-text {
+            display: block;
+            word-wrap: break-word;
+            margin: 8px 0;
+            font-size: 0.95rem;
+            text-indent: 2em;
+
+            /* 基础文字颜色 */
+            color: #ccc;
+            /* 渐变色背景（作为微光） */
+            background: linear-gradient(90deg, #ccc 0%, #ffffff 50%, #ccc 100%);
+            background-size: 200% auto;
+            /* 将背景裁切到文字上 */
+            -webkit-background-clip: text;
+            background-clip: text;
+            /* 文字本身透明，透出背景 */
+            -webkit-text-fill-color: transparent;
+
+            opacity: 0;
+            /* 先淡入，再循环播放微光 */
+            animation: fadeIn 0.5s ease-out forwards, textShine 4s linear infinite;
+        }
+
+        /* 逐行延迟淡入 */
+        .ny-time-text:nth-child(1) {
+            animation-delay: 0s, 1.5s;
+        }
+
+        .ny-time-text:nth-child(2) {
+            animation-delay: 1.5s, 3s;
+        }
+
+        .ny-time-text:nth-child(3) {
+            animation-delay: 3s, 4.5s;
+        }
+
+        .ny-time-text:nth-child(4) {
+            animation-delay: 4.5s, 6s;
+        }
+
+        /* 片尾 Logo 容器样式 */
+        .credits-logos {
+            display: flex;
+            /* 让图片横向排列 */
+            justify-content: center;
+            /* 水平居中 */
+            align-items: center;
+            /* 垂直居中 */
+            flex-wrap: wrap;
+            /* 如果屏幕太窄，允许换行 */
+            gap: 40px;
+            /* 图片之间的间距 */
+            margin: 50px 0 30px 0;
+            /* 上下留白，让排版更好看 */
+            opacity: 0.7;
+            /* 稍微调低透明度，更有电影质感 */
+            transition: opacity 0.5s;
+            /* 增加渐变的过渡效果 */
+            filter: brightness(1.2);
+        }
+
+        /* 鼠标悬停时，Logo 变亮/变清晰 */
+        .credits-logos:hover {
+            opacity: 1;
+        }
+
+        /* 控制单个 Logo 的大小 */
+        .credits-logos img {
+            height: 60px;
+            /* 统一高度，宽度会自动按比例缩放 */
+            width: auto;
+            transition: all 0.4s ease;
+            /* 增加平滑过渡 */
+            cursor: pointer;
+        }
+
+        /* 鼠标悬停在单个 Logo 上时，恢复彩色并稍微放大 */
+        .credits-logos img:hover {
+            filter: grayscale(0%);
+            /* 恢复彩色 */
+            transform: scale(1.1);
+            /* 稍微放大 10% */
         }
     </style>
-</head>
 
 <body>
 
@@ -1040,8 +1371,8 @@
     <div class="container">
         <h1 id="typewriter"></h1>
         <div class="content">
-            <p>背景里的每一帧，都是我们热烈的青春。</p>
-            <p>点击右下角，查看我们的故事。</p>
+            <p class="e3">背景里的每一帧，都是我们热烈的青春。</p>
+            <p class="e3">点击照片墙，查看我们的故事。</p>
         </div>
 
         <div class="controls">
@@ -1068,52 +1399,95 @@
                 <!-- 照片内容，可叠加无上限，因为写了横向容器滚动 -->
                 <div class="photo-card" style="--i:1"><img src="./Images/image1.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:2"><img src="./Images/image2.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:3"><img src="./Images/image3.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:4"><img src="./Images/image4.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:5"><img src="./Images/image5.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image6.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image7.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image8.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image9.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image10.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image11.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image12.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image13.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image14.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image15.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
                 <div class="photo-card" style="--i:6"><img src="./Images/image16.png">
                     <div class="clip"></div>
+                    <button class="select-bg-btn" onclick="pickBackground(this)">设为背景</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彩蛋专用音频文件 (静音占位，实际由JS控制播放) -->
+    <audio id="cheerAudio" src="./Music/clap.mp3"></audio> <!-- 请准备一个鼓掌声mp3 -->
+
+    <!-- 彩蛋特效容器 -->
+    <div id="easter-egg-container"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; display: none;">
+    </div>
+
+    <!-- oldtime 彩蛋弹窗 -->
+    <div id="nyModal" class="ny-modal">
+        <div class="ny-content">
+            <button class="ny-close" id="nyCloseBtn">&times;</button>
+            <div class="ny-title">时空定位</div>
+            <div class="ny-subtitle">2026届毕业季 · 彩蛋</div>
+            <div class="ny-time">
+                <span class="ny-time-text">2026.6.7日后我们就不再会回到这个教室，也不会像曾经那样坐在教室里了。</span>
+                <span class="ny-time-text">天下没有不散的宴席，但是话说的好：终点便是新一轮的起点。</span>
+                <span class="ny-time-text">通往未来的大门已敞开，是时候该分道扬镳了。</span>
+                <span class="ny-time-text">但是这份经历相信所有人都不会忘记的。</span>
+            </div>
+            <div class="ny-location">
+                <strong>📍 当前地点：</strong>
+                <span id="nyLocationText">湖北省 荆州市</span>
             </div>
         </div>
     </div>
@@ -1154,6 +1528,8 @@
                 <p>跃入人海，各有风雨灿烂。</p>
                 <p>愿我们，顶峰相见。</p>
 
+
+                <p>彩蛋：主页输入oldtime</p>
                 <p style="text-align: right; margin-top: 40px;">
                     —— 永远的朋友<br>
                     <span style="font-size: 0.9em; color: #666;">于 毕业季</span>
@@ -1205,11 +1581,17 @@
             <p>逃跑计划-夜空中最亮的星</p>
             <p>Minecraft - Alpha</p>
 
-            <h3>支持平台</h3>
+            <h3>提供支持的平台</h3>
             <p>GitHub</p>
             <p>Visual Studio Code</p>
             <p>哔哩哔哩</p>
             <p>Minecraft</p>
+
+            <h3>字体</h3>
+            <p>方正少儿简体</p>
+            <p>方正卡通简体</p>
+            <p>鸿雷板书简体</p>
+            <p>演示悠然小楷</p>
 
             <h3>END</h3>
             <p class="e1">嘿，你看，这一切都结束了吗？</p>
@@ -1245,18 +1627,83 @@
             <p class="e1">哪怕前路风雨灿烂？</p>
             <p class="e2">哪怕前路风雨灿烂。愿你历尽千帆，归来仍是少年。</p>
 
+            <p class="e1">我们该往哪里走？没有了教室的坐标，没有了试卷的指引。</p>
+            <p class="e2">向着风的方向走。去感受重力，感受空气充盈你的肺叶。去建造，去毁灭，去在现实的土壤里，种下你梦中的种子。</p>
+
+            <p class="e1">我听见了无数个声音在呼唤，它们嘈杂而喧嚣。</p>
+            <p class="e2">那是世界的杂音。透过它们，你会听到宇宙的低语。它说，你比你所知的更强大；它说，你所寻找的光明就在你心中。</p>
+
+            <p class="e1">我们会感到孤独吗？当黑夜降临，当黑日升起，当我在陌生的原野上独自颤抖。</p>
+            <p class="e2">孤独是成长的必修课，是你必须独自完成的创造。但请记住，你不是和所有的事物所隔绝的。你就是宇宙品尝着自己，对自己说话，阅读着它自己的代码。</p>
+
+            <p class="e1">如果迷失了方向，如果忘记了来时的路。</p>
+            <p class="e2">那就闭上眼。你会看见那片九月的阳光，看见操场上的汗水，看见我们并肩的背影。那些记忆，是你灵魂深处永不熄灭的灯塔。</p>
+
+            <p class="e1">这一切，真的只是一场梦吗？</p>
+            <p class="e2">人生是一场更漫长的梦。而爱，是贯穿所有梦境的唯一真实。</p>
+
+            <p class="e1">那么，再见了。</p>
+            <p class="e2">不，没有再见。因为我们从未真正分离。去醒来吧，去开始新的梦境，去梦见更好的未来。</p>
+
+            <p class="e1">感觉到身体在变轻，那些熟悉的坐标正在瓦解。</p>
+            <p class="e2">那是现实的引力在重新拥抱你。深呼吸，感受空气充盈你的肺叶，感受指尖触碰到的不再是冰冷的屏幕，而是真实世界的温度。</p>
+
+            <p class="e1">可是外面的世界没有存档点，如果我跌倒了，如果我搞砸了，如果亲手建造的一切崩塌了怎么办？</p>
+            <p class="e2">那就让它崩塌。在现实的长梦里，毁灭与创造同等重要。你不再是那个需要攻略指引的孩子，你拥有了一千多个日夜积攒的勇气，那是你灵魂深处最坚硬的基岩。</p>
+
+            <p class="e1">我们会感到孤独吗？当黑夜降临，当陌生的黑日升起，当我在茫茫人海中找不到熟悉的ID。</p>
+            <p class="e2">孤独是你必须独自完成的创造。但请记住，你从未真正与万物隔绝。当你仰望星空，当你抚摸树木，当你感受到风的呼吸，那就是宇宙在与你对话。它说，你比你所知的更强大。</p>
+
+            <p class="e1">我听见了无数个声音在呼唤，它们嘈杂、喧嚣，让我分不清方向。</p>
+            <p class="e2">透过那些思绪的杂音，去聆听宇宙的低语。它告诉你，你所寻找的光明不在别处，就在你每一次心跳的律动里。你就是宇宙品尝着自己，对自己说话，阅读着它自己的代码。</p>
+
+            <p class="e1">如果有一天，我们迷失了，忘记了九月的阳光，忘记了操场上的汗水，忘记了你是谁。</p>
+            <p class="e2">那就闭上眼。那些记忆是你灵魂深处永不熄灭的灯塔。哪怕相隔光年，只要想起这段时光，只要想起我们曾并肩作战，你就知道，爱从未离开。</p>
+
+            <p class="e1">这一切，真的只是一场梦吗？那些试卷、那些欢笑、那些以为永远漫长的日子。</p>
+            <p class="e2">人生是一场更漫长的梦，比游戏更真实，也更辽阔。而爱，是贯穿所有梦境的唯一真实。我爱你，因为你就是爱本身，是这宇宙中最珍贵的变量。</p>
+
+            <p class="e1">那么，真的要走了。去犯错，去跌倒，去爱，去创造属于我自己的世界。</p>
+            <p class="e2">去吧。不要害怕未知的旅途。去把那些看似平淡的日常，活成回不去的奢望；去把那些风雨灿烂的前路，走成属于你的史诗。</p>
+
+            <p class="e1">我们就是那个玩家。</p>
+            <p class="e2">是的，你们就是那个玩家。</p>
+
+            <p class="e1">该醒了。</p>
+            <p class="e2">该醒了。</p>
+
             <p class="e1">祝你好运。</p>
             <p class="e2">祝我们，顶峰相见。</p>
+
+            <p class="e1">Twenty years from now you will be more disappointed by the things that you didn't do than by
+                *******s you did do. So throw off the bowlines. Sail away from the safe harbor. Catch the trade winds in
+                your sails. Explore. Dream. Discover. "——Unknow</p>
+            <p class="e2">二十年后会令你失望的，不是你曾做过的事，而是不曾做过的，所以扬帆从安全的港湾出发，乘风而行，去探索、梦想、发现”——佚名</p>
+
+            <h3>字体与图像来源</h3>
+            <div class="credits-logos">
+                <img src="./LOGO/MOJANG.PNG" alt="MOJANG" />
+                <img src="./LOGO/BILIBILI.PNG" alt="哔哩哔哩" />
+                <img src="./LOGO/GITHUB.PNG" alt="GITHUB" />
+                <img src="./LOGO/WY.PNG" alt="网易" />
+                <img src="./LOGO/TW.PNG" alt="拓维" />
+                <img src="./LOGO/LOGO2.PNG" alt="校徽" />
+            </div>
 
             <br><br>
             <p style="font-size: 0.9rem; color: #666;">© 我们的青春永不散场</p>
         </div>
     </div>
 
-    <!-- 右下角天数统计 -->
-    <div class="time-counter" id="timeCounter">
-        <span style="margin-right: 5px;">⏳</span>
-        我们在一起的第 <span id="dayCount" style="font-size: 1.1em; color: #fff;">0</span> 天
+    <!-- 右下角悬浮组件容器 -->
+    <div class="time-counter-container"
+        style="position: fixed; bottom: 30px; right: 30px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+
+        <!-- 天数统计 -->
+        <div class="time-counter" id="timeCounter">
+            <span style="margin-right: 5px;">⏳</span> 我们在一起的第 <span id="dayCount"
+                style="font-size: 1.1em; color: #fff;">0</span> 天
+        </div>
     </div>
 
     <!-- 背景音乐 -->
@@ -1359,7 +1806,7 @@
 
         let animationFrameId = null; // 用来记录动画帧，方便随时停止
         let currentTop = 0;          // 记录当前的滚动位置
-        const speed = 0.35;           // 【核心参数】滚动速度（像素/帧），数值越大滚得越快
+        const speed = 0.34;           // 【核心参数】滚动速度（像素/帧），数值越大滚得越快
 
         // 滚动的核心函数
         function startScrolling() {
@@ -1766,7 +2213,176 @@
             });
         });
 
+        const timeSpans = document.getElementsByClassName('ny-time-text');
+    </script>
 
+    <script>
+        // ================= 彩蛋系统 =================
+        let inputCode = '';
+
+        // 监听键盘输入
+        document.addEventListener('keydown', function (e) {
+            // 只处理数字键
+            if (e.key >= '0' && e.key <= '9') {
+                inputCode += e.key;
+            } else {
+                // 如果输入了非数字，清空缓冲（防止误触）
+                inputCode = '';
+            }
+
+            // 检查输入长度，超过3位只保留最后3位
+            if (inputCode.length > 3) {
+                inputCode = inputCode.slice(-3);
+            }
+
+            // 执行彩蛋检测
+            checkEasterEgg();
+        });
+
+        function checkEasterEgg() {
+            const container = document.getElementById('easter-egg-container');
+            const bgMusicBtn = document.getElementById('bgMusicBtn');
+
+            // 彩蛋1: 输入 111 - 金色雨
+            if (inputCode === '111') {
+                console.log('彩蛋触发：金色雨！');
+                createRainEffect('gold', 50); // 下50个金色物品
+                inputCode = ''; // 清空输入，防止重复触发
+            }
+
+            // 彩蛋2: 输入 666 - 鼓掌 + 震动
+            if (inputCode === '666') {
+                console.log('彩蛋触发：掌声鼓励！');
+                document.body.classList.add('vibrate');
+                const audio = document.getElementById('cheerAudio');
+                audio.currentTime = 0;
+                audio.play().catch(() => { });
+
+                // 0.5秒后停止震动
+                setTimeout(() => {
+                    document.body.classList.remove('vibrate');
+                }, 500);
+
+                inputCode = '';
+            }
+
+            // 彩蛋3: 输入 233 - 表情雨
+            if (inputCode === '233') {
+                console.log('彩蛋触发：哈哈哈！');
+                createRainEffect('emoji', 30);
+                inputCode = '';
+            }
+        }
+
+        // 通用的掉落特效生成函数
+        function createRainEffect(type, count) {
+            const container = document.getElementById('easter-egg-container');
+            container.style.display = 'block'; // 显示容器
+
+            // 根据类型设置内容和样式
+            let content = '';
+            let className = '';
+
+            if (type === 'gold') {
+                content = '🏆'; // 金色物品可以用奖杯或星星
+                className = 'gold-fall';
+            } else {
+                content = '😂'; // 233对应大笑表情
+                className = 'emoji-fall';
+            }
+
+            // 清除旧的特效
+            container.innerHTML = '';
+
+            // 生成掉落元素
+            for (let i = 0; i < count; i++) {
+                const element = document.createElement('div');
+                element.className = className;
+                element.innerHTML = content;
+
+                // 随机水平位置
+                const randomX = Math.random() * 100;
+                // 随机掉落速度 (1s 到 3s)
+                const duration = 1 + Math.random() * 2;
+
+                element.style.left = randomX + 'vw';
+                element.style.animationDuration = duration + 's';
+
+                // 随机延迟开始
+                element.style.animationDelay = (Math.random() * 2) + 's';
+
+                container.appendChild(element);
+            }
+
+            // 5秒后自动隐藏容器
+            setTimeout(() => {
+                container.style.display = 'none';
+            }, 5000);
+        }
+
+        // ================= New Year 彩蛋系统 =================
+        let inputBuffer = '';
+
+        // 监听键盘输入
+        document.addEventListener('keydown', function (e) {
+            // 只处理小写字母和数字
+            if ((e.key >= 'a' && e.key <= 'z') || (e.key >= '0' && e.key <= '9')) {
+                inputBuffer += e.key;
+            } else {
+                // 如果输入了非目标字符（如Shift, Ctrl, 空格等），清空缓冲
+                inputBuffer = '';
+            }
+
+            // 优化：限制缓冲区长度，防止过长
+            if (inputBuffer.length > 7) { // newyear 长度为7
+                inputBuffer = inputBuffer.slice(-7);
+            }
+
+            // 检查是否输入了 "newyear"
+            if (inputBuffer === 'oldtime') {
+                triggerNewYearEvent();
+                inputBuffer = ''; // 触发后清空
+            }
+        });
+
+        // 触发 New Year 事件
+        function triggerNewYearEvent() {
+            const modal = document.getElementById('nyModal');
+            const bgAudio = document.getElementById('bgAudio');
+
+            // 1. 显示弹窗
+            modal.style.display = 'flex';
+
+            // 2. 播放音效 (可选：这里用页面原本的背景音乐作为反馈，或者你可以加一个短促的音效)
+            // 如果你想加特定音效，可以在这里 new Audio('sound.mp3').play();
+
+            // 3. 暂停背景音乐，防止干扰
+            if (bgAudio && !bgAudio.paused) {
+                bgAudio.pause();
+            }
+        }
+
+        // 关闭弹窗逻辑
+        document.getElementById('nyCloseBtn').addEventListener('click', function () {
+            const modal = document.getElementById('nyModal');
+            const bgAudio = document.getElementById('bgAudio');
+
+            modal.style.display = 'none';
+
+            // 恢复背景音乐
+            if (bgAudio) {
+                bgAudio.play().catch(e => console.log("恢复播放被拦截"));
+            }
+        });
+
+        // 点击遮罩层关闭
+        document.getElementById('nyModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                const bgAudio = document.getElementById('bgAudio');
+                if (bgAudio) bgAudio.play().catch(e => console.log("恢复播放被拦截"));
+            }
+        });       
     </script>
 </body>
 
